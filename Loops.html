@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Loops Example</title>
+</head>
+
+<body>
+    <h1>JavaScript Loops Demo</h1>
+    <div id="output"></div>
+
+    <script>
+        // Example 1: For Loop
+        let forLoopResult = "<strong>For Loop:</strong><br>";
+        for (let i = 0; i < 5; i++) {
+            forLoopResult += "Number: " + i + "<br>";
+        }
+
+        // Example 2: While Loop
+        let whileLoopResult = "<strong>While Loop:</strong><br>";
+        let j = 0;
+        while (j < 5) {
+            whileLoopResult += "Number: " + j + "<br>";
+            j++;
+        }
+
+        // Example 3: For...of Loop (with array)
+        let array = [10, 20, 30, 40, 50];
+        let forOfResult = "<strong>For...of Loop (Array):</strong><br>";
+        for (let value of array) {
+            forOfResult += "Value: " + value + "<br>";
+        }
+
+        // Render results in the output div
+        document.getElementById("output").innerHTML =
+            forLoopResult + "<br>" + whileLoopResult + "<br>" + forOfResult;
+    </script>
+</body>
+
+</html>

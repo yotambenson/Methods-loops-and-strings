@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript String Operations Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2em;
+        }
+
+        input,
+        button {
+            margin: 0.5em 0;
+        }
+
+        .result {
+            margin-top: 1em;
+            padding: 1em;
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>JavaScript String Operations</h1>
+    <label for="userString">Enter a string:</label><br>
+    <input type="text" id="userString" size="40">
+    <br>
+    <button onclick="showStringInfo()">Show String Info</button>
+    <button onclick="reverseString()">Reverse String</button>
+    <button onclick="toUpperCase()">To Upper Case</button>
+    <button onclick="findSubstring()">Find Substring</button>
+    <input type="text" id="substring" placeholder="Substring to find">
+
+    <div class="result" id="result"></div>
+
+    <script>
+        function getString() {
+            return document.getElementById('userString').value;
+        }
+
+        function showStringInfo() {
+            const str = getString();
+            let info = `<strong>Length:</strong> ${str.length}<br>`;
+            info += `<strong>First character:</strong> ${str.charAt(0)}<br>`;
+            info += `<strong>Last character:</strong> ${str.charAt(str.length - 1)}<br>`;
+            info += `<strong>All uppercase:</strong> ${str.toUpperCase()}<br>`;
+            document.getElementById('result').innerHTML = info;
+        }
+
+        function reverseString() {
+            const str = getString();
+            const reversed = str.split('').reverse().join('');
+            document.getElementById('result').innerHTML = `<strong>Reversed string:</strong> ${reversed}`;
+        }
+
+        function toUpperCase() {
+            const str = getString();
+            document.getElementById('result').innerHTML = `<strong>Uppercase:</strong> ${str.toUpperCase()}`;
+        }
+
+        function findSubstring() {
+            const str = getString();
+            const substr = document.getElementById('substring').value;
+            const index = str.indexOf(substr);
+            const found = index !== -1 ? `Found at position ${index}` : "Not found";
+            document.getElementById('result').innerHTML = `<strong>Substring search:</strong> ${found}`;
+        }
+    </script>
+</body>
+
+</html>

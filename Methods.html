@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Methods Template</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2em;
+        }
+
+        .code {
+            background: #f4f4f4;
+            padding: 1em;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>JavaScript Methods Example</h1>
+    <p>
+        <strong>Methods</strong> in JavaScript are functions that belong to objects. They are useful for defining object
+        behaviors.
+    </p>
+    <div class="code">
+        <pre>
+const person = {
+  name: "Alice",
+  greet: function() {
+    return "Hello, my name is " + this.name + "!";
+  },
+  updateName: function(newName) {
+    this.name = newName;
+  }
+};
+    </pre>
+    </div>
+    <p>
+        Try updating the name and greeting:
+    </p>
+    <input type="text" id="nameInput" placeholder="Enter new name" />
+    <button onclick="updatePersonName()">Update Name</button>
+    <button onclick="showGreeting()">Show Greeting</button>
+    <p id="greetingOutput"></p>
+
+    <script>
+        // Object with methods
+        const person = {
+            name: "Alice",
+            greet: function () {
+                return "Hello, my name is " + this.name + "!";
+            },
+            updateName: function (newName) {
+                this.name = newName;
+            }
+        };
+
+        function updatePersonName() {
+            const newName = document.getElementById('nameInput').value;
+            person.updateName(newName);
+            document.getElementById('greetingOutput').textContent = "Name updated!";
+        }
+
+        function showGreeting() {
+            document.getElementById('greetingOutput').textContent = person.greet();
+        }
+    </script>
+</body>
+
+</html>
